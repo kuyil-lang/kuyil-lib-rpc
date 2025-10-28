@@ -1,0 +1,42 @@
+// Kuyil RPC Example
+// Load RPC library
+load_library("rpc")
+
+print("=== Kuyil RPC Client Example ===")
+
+// Create client configuration
+let client_config = rpc_create_default_client_config()
+rpc_client_config_set_endpoint(client_config, "tcp://localhost:9090")
+rpc_client_config_set_protocol(client_config, 0) // RPC_PROTOCOL_THRIFT
+
+// Create client
+let client = rpc_client_create(client_config)
+
+// Connect to server
+if (rpc_client_connect(client)) {
+    print("✓ Connected to RPC server")
+    
+    // Prepare request data
+    let request = '{"a": 25, "b": 5}'
+    
+    // Call remote add method
+    print("Calling Calculator.add(25, 5)...")
+    let add_response = rpc_client_call_method(client, "Calculator", "add", request)
+    print("Add result:", add_response)
+    
+    // Call remote multiply method
+    print("Calling Calculator.multiply(25, 5)...")
+    let mult_response = rpc_client_call_method(client, "Calculator", "multiply", request)
+    print("Multiply result:", mult_response)
+    
+    // Disconnect
+    rpc_client_disconnect(client)
+    print("✓ Disconnected from server")
+} else {
+    print("✗ Failed to connect to server:", rpc_get_last_error())
+}
+
+// Cleanup
+rpc_client_destroy(client)
+rpc_free_config(client_config)
+print("=== Example Complete ===")

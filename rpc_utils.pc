@@ -1,0 +1,11 @@
+prefix=/home/vmukumar/e-lang/shared_libs/rpc
+exec_prefix=${prefix}
+libdir=${exec_prefix}
+includedir=${prefix}
+
+Name: RPC Utils
+Description: Comprehensive RPC library for Thrift and Protobuf
+Version: 1.0.0
+Requires: 
+Libs: -L${libdir} -lrpc_utils -lpthread -ldl
+Cflags: -I${includedir}
