@@ -1135,7 +1135,9 @@ static int kuyil_value_to_int(KuyilValue* val) {
 }
 
 static KuyilValue kuyil_ptr_to_value(void* ptr) {
-    KuyilValue result = {VALUE_NUMBER};
+    KuyilValue result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_NUMBER;
     result.as.number = (double)(uintptr_t)ptr;
     return result;
 }
@@ -1146,7 +1148,9 @@ static void* kuyil_value_to_ptr(KuyilValue* val) {
 }
 
 static KuyilValue kuyil_string_to_value(const char* str) {
-    KuyilValue result = {VALUE_STRING};
+    KuyilValue result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_STRING;
     if (str) {
         result.as.string = strdup(str);
     } else {
@@ -1156,7 +1160,9 @@ static KuyilValue kuyil_string_to_value(const char* str) {
 }
 
 static KuyilValue kuyil_bool_to_value(bool b) {
-    KuyilValue result = {VALUE_BOOL};
+    KuyilValue result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_BOOL;
     result.as.boolean = b;
     return result;
 }

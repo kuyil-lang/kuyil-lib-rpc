@@ -21,7 +21,9 @@ int value_to_int(Value* val) {
 
 // Helper function to convert pointer to Value
 Value ptr_to_value(void* ptr) {
-    Value result = {VALUE_NUMBER};
+    Value result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_NUMBER;
     result.as.number = (double)(uintptr_t)ptr;
     return result;
 }
@@ -34,7 +36,9 @@ void* value_to_ptr(Value* val) {
 
 // Helper function to create string Value
 Value string_to_value(const char* str) {
-    Value result = {VALUE_STRING};
+    Value result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_STRING;
     if (str) {
         result.as.string = strdup(str);
     } else {
@@ -45,7 +49,9 @@ Value string_to_value(const char* str) {
 
 // Helper function to create boolean Value  
 Value bool_to_value(bool b) {
-    Value result = {VALUE_BOOL};
+    Value result;
+    memset(&result, 0, sizeof(Value));
+    result.type = VALUE_BOOL;
     result.as.boolean = b;
     return result;
 }
