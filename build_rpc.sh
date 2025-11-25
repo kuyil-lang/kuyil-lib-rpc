@@ -10,7 +10,7 @@ echo "Building RPC Utils Library..."
 # Configuration
 BUILD_DIR="build"
 LIB_NAME="librpc_utils.so"
-INSTALL_DIR="/home/vmukumar/e-lang/shared_libs/rpc"
+INSTALL_DIR="./shared_libs/rpc"
 
 # Create build directory
 mkdir -p $BUILD_DIR

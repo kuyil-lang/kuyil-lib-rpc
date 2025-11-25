@@ -1,4 +1,4 @@
-prefix=/home/vmukumar/e-lang/shared_libs/rpc
+prefix=./shared_libs/rpc
 exec_prefix=${prefix}
 libdir=${exec_prefix}
 includedir=${prefix}
